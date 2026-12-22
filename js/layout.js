@@ -1,5 +1,5 @@
-import { escapeHTML as esc, SUBJECTS, REGIONS } from './utilities.js';
-import { icon } from './icons.js';
+import { escapeHTML as esc, SUBJECTS, REGIONS } from './utilities.js?v=atlas-1';
+import { icon } from './icons.js?v=atlas-1';
 
 export const urlFor = path => new URL('../' + path, import.meta.url).href;
 export const routes = { chart: urlFor('html/chart.html'), map: urlFor('html/map.html') };

@@ -60,7 +60,7 @@ On Linux, Playwright may need `npx playwright install-deps chromium`. To use an 
 - `js/map.js` loads Leaflet only on the map route. `json/world.json` contains simplified land and border geometries for the overview.
 - `css/` defines the responsive layouts, themes, and map styles.
 
-Serve the repository root with a static host such as GitHub Pages. Asset paths resolve relative to the app, including under the `/uniseek/` subpath. The existing [Pages site](https://josezhz.github.io/uniseek/) follows its configured publishing branch.
+Serve the repository root with a static host such as GitHub Pages. Asset paths resolve relative to the app, including under the `/uniseek/` subpath. When publishing an incompatible update to the frontend, bump the `v=atlas-1` release tag in the three HTML files and their module imports together. This prevents browsers from mixing cached scripts or styles from different deployments. The existing [Pages site](https://josezhz.github.io/uniseek/) follows its configured publishing branch.
 
 ## Credits
 

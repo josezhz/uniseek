@@ -1,6 +1,6 @@
-import { escapeHTML as esc, SUBJECTS, METRICS, SORT_METRICS, rankChange, formatScore, metricValue } from './utilities.js';
-import { icon, laurels } from './icons.js';
-import { urlFor } from './layout.js';
+import { escapeHTML as esc, SUBJECTS, METRICS, SORT_METRICS, rankChange, formatScore, metricValue } from './utilities.js?v=atlas-1';
+import { icon, laurels } from './icons.js?v=atlas-1';
+import { urlFor } from './layout.js?v=atlas-1';
 
 const marks = new Map([
   ['Massachusetts Institute of Technology (MIT)', 'mit'],

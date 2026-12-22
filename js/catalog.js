@@ -1,4 +1,4 @@
-import { SUBJECTS, filterUniversities, rankOf, matches, normalize } from './utilities.js';
+import { SUBJECTS, filterUniversities, rankOf, matches, normalize } from './utilities.js?v=atlas-1';
 
 // Keep one identity per school, with a separate score record for each ranking.
 export function buildCatalog(rankings) {

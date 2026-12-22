@@ -1,7 +1,7 @@
-import { SUBJECTS, METRICS, escapeHTML as esc, formatScore, metricValue } from './utilities.js';
-import { mark, shortName, locationText, bar, bookmark, movement } from './results.js';
-import { icon } from './icons.js';
-import { options } from './layout.js';
+import { SUBJECTS, METRICS, escapeHTML as esc, formatScore, metricValue } from './utilities.js?v=atlas-1';
+import { mark, shortName, locationText, bar, bookmark, movement } from './results.js?v=atlas-1';
+import { icon } from './icons.js?v=atlas-1';
+import { options } from './layout.js?v=atlas-1';
 
 export const closeButton = `<button class="square close" data-action="close" aria-label="Close dialog">${icon('close')}</button>`;
 function columnName(row) {

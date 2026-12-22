@@ -1,13 +1,13 @@
 import {
   DEFAULT_FILTERS, SUBJECTS, REGIONS, filterQuery, loadData, readFilters, readSaved, toCSV,
   escapeHTML as esc,
-} from './utilities.js';
-import { buildCatalog, resultsFor, readComparison } from './catalog.js';
-import { controls, shell, $, routes } from './layout.js';
-import { comparison, profile, about } from './dialogs.js';
-import { table, mapCards, popup, emptyState, otherResults, mark, shortName } from './results.js';
-import { createMapView, mapShell } from './map.js';
-import { icon } from './icons.js';
+} from './utilities.js?v=atlas-1';
+import { buildCatalog, resultsFor, readComparison } from './catalog.js?v=atlas-1';
+import { controls, shell, $, routes } from './layout.js?v=atlas-1';
+import { comparison, profile, about } from './dialogs.js?v=atlas-1';
+import { table, mapCards, popup, emptyState, otherResults, mark, shortName } from './results.js?v=atlas-1';
+import { createMapView, mapShell } from './map.js?v=atlas-1';
+import { icon } from './icons.js?v=atlas-1';
 
 const isMap = document.body.dataset.view === 'map';
 const state = { filters: readFilters(location.search), ready: false };

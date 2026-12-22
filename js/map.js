@@ -1,6 +1,6 @@
-import { escapeHTML as esc } from './utilities.js';
-import { icon } from './icons.js';
-import { urlFor } from './layout.js';
+import { escapeHTML as esc } from './utilities.js?v=atlas-1';
+import { icon } from './icons.js?v=atlas-1';
+import { urlFor } from './layout.js?v=atlas-1';
 
 let leaflet;
 function loadLeaflet() {
