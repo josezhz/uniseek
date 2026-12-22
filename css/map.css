@@ -1,40 +1,47 @@
-.map-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); border-top: 1px solid var(--line); }
-.map-results { overflow-y: auto; height: 580px; }
-.map-result { padding: 17px 20px; border-bottom: 1px solid var(--line); }
-.map-result-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
-.map-result-heading .rank-badge { background: var(--green-light); color: var(--green); }
-.map-score { font-size: 14px; font-weight: 650; color: var(--ink); margin-left: auto; }
-.map-score small { color: var(--muted); font-size: 9px; font-weight: 400; }
-.map-result-heading .icon-button { min-height: 30px; min-width: 28px; }
-.map-result > p { font-size: 10px; color: var(--muted); margin-top: 6px; }
-.map-result > p .icon { width: 12px; height: 12px; }
-.map-result-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; }
-.map-result-actions label { display: flex; gap: 6px; align-items: center; font-size: 10px; cursor: pointer; }
-.map-result-actions .text-button { font-size: 10px; }
-.map-container { position: relative; min-height: 580px; border-left: 1px solid var(--line); isolation: isolate; }
-#map { height: 100%; min-height: 580px; background: #edf2eb; }
-.map-fit { position: absolute; top: 15px; right: 15px; z-index: 500; font-size: 11px; box-shadow: 0 2px 10px #17342615; }
-.map-status { position: absolute; bottom: 35px; left: 12px; right: 55px; font-size: 11px; background: white; padding: 12px; border-radius: 7px; z-index: 500; }
-.university-marker { background: white; border: 2px solid var(--green); border-radius: 50% 50% 50% 4px; box-shadow: 0 3px 12px #19372533; display: grid; place-items: center; color: var(--green-dark); font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.university-marker:hover { background: var(--green); color: white; }
-.leaflet-popup-content-wrapper { border-radius: 12px; }
-.leaflet-popup-content { margin: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.map-popup .eyebrow { font-size: 8px; letter-spacing: 1px; line-height: 1.6; display: block; }
-.map-popup h3 { font-size: 16px; line-height: 1.4; margin: 10px 0; }
-.map-popup p { font-size: 11px; color: var(--muted); margin: 10px 0; }
-.map-popup .popup-score { font-size: 26px; color: var(--green); font-weight: 650; }
-.popup-score span { font-size: 10px; font-weight: 400; }
-.map-popup .button { width: 100%; font-size: 11px; }
-.leaflet-control-attribution { font-size: 9px !important; }
-.leaflet-container a { color: var(--green-dark); }
-.map-results .empty-state { padding: 50px 20px; }
-@media (max-width: 1200px) {
-  .map-layout { grid-template-columns: 230px minmax(0, 1fr); }
-  .map-result { padding: 15px; }
-}
-@media (max-width: 600px) {
-  .map-layout { display: flex; flex-direction: column-reverse; }
-  .map-container, #map { height: 350px; min-height: 350px; border-left: 0; }
-  .map-results { height: auto; max-height: 480px; }
-  .map-result { padding: 17px; }
+.map-shell { display: grid; grid-template-columns: minmax(310px,32%) 1fr; grid-template-rows: clamp(510px,65dvh,760px); overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface) }
+.map-column { position: relative; isolation: isolate; grid-column: 2; grid-row: 1; background: #dcebfa; min-width: 0 }
+#map { height: 100%; width: 100%; background: #dcebfa; font-family: inherit }
+#map-results { grid-column: 1; grid-row: 1; overflow: auto; border-right: 1px solid var(--line); scrollbar-width: thin }
+.map-result { padding: 18px 16px 10px 19px; border-bottom: 1px solid var(--line) }
+.map-result:hover { background: var(--soft) }
+.map-result .mark { width: 32px; height: 32px }
+.map-result .school { gap: 13px }
+.map-result .place { font-size: 13px; gap: 7px }
+.map-result .place img { width: 16px; height: 12px }
+.map-result .university-name { padding-top: 0; font-size: 14px }
+.map-meta { display: flex; align-items: center; gap: 12px; font-size: 13px; margin-top: 5px }
+.map-meta .movement { min-width: 26px; font-size: 12px }
+.map-meta .link { margin-left: auto; font-size: 13px; gap: 3px }
+.map-meta .link svg { width: 16px }
+.map-meta strong { display: inline-block; font-size: 14px; font-weight: 700; color: var(--blue); min-width: 30px; text-align: center }
+.fit { position: absolute; top: 13px; right: 13px; min-height: 37px; z-index: 600; font-size: 13px; box-shadow: 0 2px 5px #12366414 }
+.fit svg { width: 16px; height: 16px }
+#map-status { position: absolute; bottom: 25px; left: 10px; right: 55px; margin: auto; width: fit-content; max-width: calc(100% - 65px); padding: 7px 12px; border-radius: 8px; font-size: 12px; background: var(--surface); box-shadow: 0 2px 4px #17315412; z-index: 600 }
+#map .university-marker { display: grid; place-items: center; color: #fff; background: #1c55df; border-radius: 50%; box-shadow: 0 2px 6px #0a275532; border: 2px solid #fff; font-weight: 720; font-size: 13px }
+#map .university-marker:hover, #map .university-marker:focus { background: #0d275f }
+#map .leaflet-popup-content-wrapper, #map .leaflet-popup-tip { background: var(--surface); color: var(--text) }
+#map .leaflet-popup-content { margin: 18px; font-size: 14px; font-family: inherit }
+#map .leaflet-popup-close-button { width: 32px; height: 32px; line-height: 32px; color: var(--text) }
+.map-popup .mark { width: 36px; height: 36px; margin-bottom: 10px }
+.map-popup h3 { font-size: 16px; margin-bottom: 7px }
+.map-popup .place { font-size: 13px }
+#map .map-popup p { margin: 14px 0; font-size: 13px }
+.map-popup .primary { width: 100% }
+.nearby { max-height: 210px; overflow-y: auto }
+.nearby button { display: block; padding: 10px 4px; margin-top: 4px; color: var(--blue); border-top: 1px solid var(--line); text-align: left; font-size: 13px }
+#map .leaflet-control-attribution { color: #33486a; background: #fffd; font-size: 10px }
+#map .leaflet-control-attribution a { color: #194cba }
+[data-theme=dark] #map .leaflet-tile-pane, [data-theme=dark] #map .leaflet-overlay-pane { filter: invert(.84) hue-rotate(180deg) }
+[data-theme=dark] #map { background: #243753 }
+.unavailable .fit, .map-column:has(.leaflet-popup) .fit { display: none }
+@media (max-width: 760px) {
+  .map-shell { display: flex; flex-direction: column }
+  .map-column { height: clamp(350px,50dvh,500px) }
+  #map-results { max-height: 60dvh; border: 0 }
+  .map-result { padding: 16px 12px 8px }
+  .map-meta { gap: 6px }
+  .map-result .mark { display: grid }
+  .map-column:has(.leaflet-popup) #map-status { display: none }
+  .nearby { max-height: 185px }
+  .nearby strong { display: block; padding-right: 16px }
 }

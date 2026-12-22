@@ -3,16 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore, filter, save, and compare universities from the QS 2021 dataset with UNISEEK.">
-  <meta name="theme-color" content="#287453">
-  <link rel="icon" href="../images/favicon.png">
+  <meta name="description" content="Explore the QS 2021 university rankings by subject and location. Compare scores, track rank changes, and save your shortlist on UniSeek.">
+  <meta name="theme-color" content="#ffffff">
+  <title>World university rankings · UniSeek</title>
+  <link rel="icon" type="image/svg+xml" href="../images/uniseek.svg">
+  <link rel="preload" as="font" href="../vendor/dm-sans/latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="../images/campus.webp">
+  <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/style.css">
-  <title>University rankings — UNISEEK</title>
+  <link rel="stylesheet" href="../css/map.css">
   <script type="module" src="../js/app.js"></script>
 </head>
 <body data-view="chart">
-  <a class="skip-link" href="#main-content">Skip to results</a>
-  <div id="app"><main class="loading-state">Loading UNISEEK…</main></div>
-  <noscript><p>JavaScript is needed to filter and compare universities. <a href="../index.html">Return to the home page</a> or <a href="../json/qs_2021_with_latlng.json">view the original dataset</a>.</p></noscript>
+  <a href="#main" class="skip">Skip to rankings</a>
+  <div id="app"><p class="initial" role="status">Loading UniSeek…</p></div>
+  <noscript>Enable JavaScript to explore the rankings, or <a href="../json/qs_2021_with_latlng.json">read the 2021 data</a>.</noscript>
 </body>
 </html>

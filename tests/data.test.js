@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEFAULT_FILTERS, SUBJECTS, filterUniversities, readFilters, filterQuery, readSaved, formatScore, toCSV } from '../js/utilities.js';
+import { DEFAULT_FILTERS, SUBJECTS, filterUniversities, readFilters, filterQuery, readSaved, formatScore, rankChange, toCSV } from '../js/utilities.js';
+import { buildCatalog, resultsFor, readComparison } from '../js/catalog.js';
 
 const data = JSON.parse(await readFile(new URL('../json/qs_2021_with_latlng.json', import.meta.url)));
 const countries = JSON.parse(await readFile(new URL('../json/countries_info.json', import.meta.url)));
@@ -68,4 +69,31 @@ test('CSV includes provenance, escapes names, and neutralizes formula cells', ()
   assert.ok(csv.includes('"\'=DANGEROUS(""x"")"'));
   assert.ok(csv.includes('"A, B"'));
   assert.ok(csv.includes('"96.3"'));
+});
+
+test('school search ignores diacritics and only lists each university once', () => {
+  const catalog = buildCatalog(data);
+  assert.equal(catalog.size, 116);
+  const search = q => resultsFor(data, catalog, { ...DEFAULT_FILTERS, q }, regions, new Set());
+  const { rows, others } = search('universite de montreal');
+  assert.deepEqual([...rows, ...others.map(entry => entry.row)].map(row => row.Institution), ['Université de Montréal']);
+  assert.equal(search('kaist').others.length, 1);
+  assert.equal(search('harvard').others.length, 0);
+});
+
+test('rank changes count a rise as positive and sort missing values last', () => {
+  assert.equal(rankChange(data.overall[1]), 2);
+  assert.equal(rankChange(data.overall[2]), -1);
+  const missing = { ...data.overall[0], '2020': '' };
+  assert.equal(rankChange(missing), null);
+  const sample = { overall: [missing, ...data.overall.slice(1, 3)] };
+  for (const reverse of [false, true]) {
+    const sorted = filterUniversities(sample, { ...DEFAULT_FILTERS, sort: 'change', reverse }, regions);
+    assert.deepEqual(sorted.map(rankChange), reverse ? [-1, 2, null] : [2, -1, null]);
+  }
+});
+
+test('comparison links discard unknown ranks and duplicates, preserving selection order and limit', () => {
+  const selected = readComparison('?compare=19,19,foo,26,130,2,3', data.overall);
+  assert.deepEqual([...selected].map(row => row[2021]), ['19', '26', '2']);
 });

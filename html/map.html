@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find university locations around the world and compare scores from the QS 2021 dataset.">
-  <meta name="theme-color" content="#287453">
-  <link rel="icon" href="../images/favicon.png">
-  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <meta name="description" content="Explore the QS 2021 university rankings by subject and location. Compare scores, track rank changes, and save your shortlist on UniSeek.">
+  <meta name="theme-color" content="#ffffff">
+  <title>University map · UniSeek</title>
+  <link rel="icon" type="image/svg+xml" href="../images/uniseek.svg">
+  <link rel="preload" as="font" href="../vendor/dm-sans/latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="../images/campus.webp">
+  <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/map.css">
-  <title>Explore the map — UNISEEK</title>
-  <script defer src="../vendor/leaflet/leaflet.js"></script>
   <script type="module" src="../js/app.js"></script>
 </head>
 <body data-view="map">
-  <a class="skip-link" href="#main-content">Skip to results</a>
-  <div id="app"><main class="loading-state">Loading UNISEEK…</main></div>
-  <noscript><p>JavaScript is needed to explore the interactive map. <a href="../index.html">Return to the home page</a> or <a href="../json/qs_2021_with_latlng.json">view university coordinates in the original dataset</a>.</p></noscript>
+  <a href="#main" class="skip">Skip to rankings</a>
+  <div id="app"><p class="initial" role="status">Loading UniSeek…</p></div>
+  <noscript>Enable JavaScript to explore the rankings, or <a href="../json/qs_2021_with_latlng.json">read the 2021 data</a>.</noscript>
 </body>
 </html>
